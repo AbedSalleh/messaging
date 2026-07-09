@@ -1,0 +1,15 @@
+{
+  "name": "shade",
+  "version": "0.1.0",
+  "description": "Ephemeral notification-layer messenger. Messages are never stored; they exist only in the Android notification shade.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "icons": "node scripts/gen-icons.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "web-push": "^3.6.7"
+  }
+}

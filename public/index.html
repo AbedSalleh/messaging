@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12141a">
+  <title>Shade</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <style>
+    :root {
+      --bg: #12141a; --panel: #1c1f28; --line: #2a2e3b;
+      --text: #e8eaf0; --dim: #8a90a3; --accent: #7aa2ff; --danger: #ff8a8a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 16px/1.5 system-ui, sans-serif;
+      max-width: 480px; margin-inline: auto; padding: 20px 16px 48px;
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 2px; letter-spacing: .04em; }
+    .tagline { color: var(--dim); font-size: .85rem; margin-bottom: 20px; }
+    section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    section h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--dim); margin: 0 0 10px; }
+    input, textarea {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit;
+    }
+    textarea { resize: vertical; min-height: 64px; }
+    button {
+      background: var(--accent); color: #0c1020; border: 0; border-radius: 10px;
+      padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer;
+    }
+    button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+    button:disabled { opacity: .45; cursor: default; }
+    .row { display: flex; gap: 8px; margin-top: 10px; }
+    .row > * { flex: 1; }
+    .contact { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .contact:last-child { border-bottom: 0; }
+    .contact .name { flex: 1; font-weight: 600; }
+    .contact button { padding: 8px 12px; font-size: .85rem; }
+    .hint { color: var(--dim); font-size: .8rem; margin-top: 8px; }
+    #toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(80px);
+      background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+      padding: 10px 18px; transition: transform .25s; font-size: .9rem; white-space: nowrap;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+    #toast.err { color: var(--danger); }
+    .empty { color: var(--dim); font-size: .9rem; }
+    dialog {
+      background: var(--panel); color: var(--text); border: 1px solid var(--line);
+      border-radius: 14px; padding: 18px; width: min(90vw, 420px);
+    }
+    dialog::backdrop { background: rgba(0,0,0,.6); }
+  </style>
+</head>
+<body>
+  <h1>SHADE</h1>
+  <p class="tagline">Messages live only in your notification shade. Nothing is stored — here or anywhere.</p>
+
+  <section id="setup">
+    <h2>You</h2>
+    <input id="name" placeholder="Your display name" maxlength="60" autocomplete="off">
+    <div class="row">
+      <button id="enable">Enable notifications</button>
+    </div>
+    <p class="hint" id="status">Not registered yet.</p>
+  </section>
+
+  <section>
+    <h2>Invite</h2>
+    <p class="hint" style="margin-top:0">Share your link so someone can add you, or paste theirs.</p>
+    <div class="row">
+      <button id="share" class="ghost">Share my link</button>
+    </div>
+    <div class="row">
+      <input id="paste" placeholder="Paste an invite link…">
+      <button id="add" class="ghost" style="flex:0 0 auto">Add</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Contacts</h2>
+    <div id="contacts"><p class="empty">No contacts yet. Swap invite links to pair.</p></div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="hint" style="margin-top:0">
+      Knock to ask someone to chat, or send a one-off whisper. It arrives as a
+      disguised notification — <b>enlarging</b> it reveals the message, and they can
+      reply straight from the shade. Tapping it just opens this (empty) app.
+      Dismissed = gone forever.
+    </p>
+  </section>
+
+  <dialog id="composer">
+    <h2 style="margin-top:0" id="composer-title">Whisper</h2>
+    <textarea id="composer-text" maxlength="2000" placeholder="One-off message — sent once, stored never."></textarea>
+    <div class="row">
+      <button class="ghost" id="composer-cancel">Cancel</button>
+      <button id="composer-send">Send</button>
+    </div>
+  </dialog>
+
+  <div id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
